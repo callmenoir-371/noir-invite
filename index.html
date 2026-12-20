@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Noir Invite — Katalog Undangan Digital</title>
+  <meta property="og:title" content="Noir Invite — Undangan Digital Basic &amp; Luxury" />
+  <meta property="og:description" content="Pilih tema undangan pernikahan digital impianmu. Mulai Rp 50.000 (Basic) &amp; Rp 75.000 (Luxury)." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-card: #171a21;
+      --bg-card-hover: #1d212a;
+      --gold: #d9b25f;
+      --gold-light: #f1d48f;
+      --gold-soft: rgba(217, 178, 95, 0.12);
+      --text: #f5f3ee;
+      --muted: #a3a8b5;
+      --border: rgba(217, 178, 95, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --success: #22c55e;
+      --font-display: 'Playfair Display', serif;
+      --font-serif: 'Cinzel', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAV */
+    header.nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.12em; color: var(--gold-light); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* HERO */
+    .hero { padding: 68px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.18; margin-bottom: 16px; color: #fff; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 0.96rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px; font-family: var(--font-body);
+      font-size: 0.85rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, #f1d48f 0%, #c89b3c 100%); color: #14120c; box-shadow: 0 10px 28px rgba(217, 178, 95, 0.22); }
+    .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--border); }
+
+    /* SECTION */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; margin-bottom: 34px; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 3.5vw, 2.2rem); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 0.92rem; }
+
+    /* PRICING */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .price-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 22px; padding: 30px 24px; position: relative; display: flex; flex-direction: column; }
+    .price-card.featured { border-color: var(--gold); background: linear-gradient(180deg, #1d1b16 0%, #171a21 100%); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+    .pop-tag { position: absolute; top: 18px; right: 18px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 10px; border-radius: 999px; background: var(--gold); color: #14120c; }
+    .plan-name { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 8px; }
+    .plan-price { font-size: 2rem; font-weight: 800; margin-bottom: 6px; }
+    .plan-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .plan-features { list-style: none; margin-bottom: 24px; flex: 1; }
+    .plan-features li { font-size: 0.86rem; padding: 7px 0; border-bottom: 1px dashed var(--border-soft); color: #e4e6eb; }
+    .plan-features li:last-child { border-bottom: none; }
+
+    /* TABS */
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tab-btn { padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--muted); font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .tab-btn.active { background: var(--gold); color: #14120c; border-color: var(--gold); }
+
+    /* TEMPLATES GRID */
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .tpl-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .tpl-card:hover { transform: translateY(-4px); border-color: var(--border); }
+    .tpl-thumb { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; position: relative; }
+    .tpl-tier { position: absolute; top: 12px; left: 12px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,0.5); color: #fff; backdrop-filter: blur(4px); }
+    .tpl-thumb-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+    .tpl-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .tpl-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .tpl-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .tpl-price { font-size: 0.96rem; font-weight: 800; color: var(--gold-light); margin-bottom: 12px; }
+    .tpl-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tpl-actions .btn { padding: 10px 12px; font-size: 0.78rem; border-radius: 12px; }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .modal-overlay.show { display: flex; }
+    .modal { width: min(560px, 100%); max-height: 92vh; overflow-y: auto; background: #171a21; border: 1px solid var(--border); border-radius: 24px; padding: 26px 22px; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-soft); background: #232732; color: #fff; font-size: 1.1rem; cursor: pointer; }
+    .modal h3 { font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 4px; padding-right: 36px; }
+    .modal-meta { font-size: 0.82rem; color: var(--gold-light); margin-bottom: 18px; font-weight: 600; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fg { margin-bottom: 12px; }
+    .fg.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.75rem; font-weight: 600; color: #d6dae3; margin-bottom: 5px; }
+    input, textarea, select { width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border-soft); background: #0f1115; color: #fff; font-family: inherit; font-size: 0.86rem; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    /* PAYMENT BOX */
+    .pay-box { background: #0f1115; border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 16px 0; }
+    .pay-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 10px; }
+    .pay-total { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed var(--border-soft); font-size: 0.9rem; }
+    .pay-total strong { font-size: 1.15rem; color: var(--gold-light); }
+    .ewallet-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #171a21; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-soft); }
+    .ewallet-num { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.04em; }
+    .ewallet-label { font-size: 0.72rem; color: var(--muted); }
+    .copy-mini { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold-light); font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 200; background: var(--gold); color: #14120c; font-size: 0.8rem; font-weight: 700; padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; padding: 36px 20px 54px; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 0.82rem; }
+
+    @media (max-width: 540px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
+    }
+
+    /* ADD-ON CHECKBOXES */
+    .addon-list { display: grid; gap: 8px; margin-top: 6px; }
+    .addon-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #0f1115; border: 1px solid var(--border-soft); border-radius: 11px; padding: 10px 12px; cursor: pointer; font-size: 0.82rem; transition: border-color 0.2s; }
+    .addon-item:hover { border-color: var(--border); }
+    .addon-left { display: flex; align-items: center; gap: 9px; }
+    .addon-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); margin: 0; }
+    .addon-price { color: var(--gold-light); font-weight: 700; white-space: nowrap; }
+
+    /* TESTIMONI */
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .testi-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .testi-stars { color: var(--gold-light); font-size: 0.85rem; letter-spacing: 0.1em; }
+    .testi-text { font-size: 0.85rem; color: #e4e6eb; font-style: italic; flex: 1; }
+    .testi-author { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">NOIR INVITE</a>
+      <nav class="nav-links">
+        <a href="#paket">Paket</a>
+        <a href="#katalog">Tema</a>
+        <a href="./buat-link-tamu.html">Link Tamu</a>
+        <a href="https://wa.me/6281311313660" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="badge">Undangan Pernikahan Digital</div>
+      <h1>Pilih Tema, Isi Data,<br><span>Langsung Jadi</span></h1>
+      <p>Tersedia 2 pilihan paket sesuai kebutuhanmu: <strong>Basic</strong> yang simpel &amp; cepat, serta <strong>Luxury</strong> dengan animasi tirai, floating dock, dan galeri slider mewah.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="#katalog" class="btn btn-gold">Lihat Katalog Tema</a>
+        <a href="#paket" class="btn btn-outline">Bandingkan Paket</a>
+      </div>
+    </section>
+
+    <section id="paket" class="container">
+      <div class="sec-head">
+        <h2>Pilihan Paket</h2>
+        <p>Harga bisa kamu sesuaikan lagi kapan saja di kode JavaScript.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-name">Paket Basic</div>
+          <div class="plan-price">Rp 50.000</div>
+          <p class="plan-desc">Cocok untuk acara yang simpel, elegan, dan loading ringan di semua HP.</p>
+          <ul class="plan-features">
+            <li>✓ 4 pilihan tema siap pakai</li>
+            <li>✓ Layar pembuka + nama tamu otomatis</li>
+            <li>✓ Musik latar sesuai request</li>
+            <li>✓ Countdown &amp; tombol Google Maps</li>
+            <li>✓ Amplop digital (tombol salin)</li>
+            <li>✓ Form RSVP &amp; ucapan doa</li>
+          </ul>
+          <button type="button" class="btn btn-outline" onclick="filterThemes('basic')">Pilih Tema Basic</button>
+        </div>
+
+        <div class="price-card featured">
+          <span class="pop-tag">Best Seller</span>
+          <div class="plan-name">Paket Luxury</div>
+          <div class="plan-price">Rp 75.000</div>
+          <p class="plan-desc">Tampilan eksklusif berasa aplikasi dengan animasi kelas atas.</p>
+          <ul class="plan-features">
+            <li>✓ 3 pilihan tema eksklusif (Gold Edition)</li>
+            <li>✓ Curtain reveal opening &amp; monogram</li>
+            <li>✓ Floating bottom dock navigation</li>
+            <li>✓ Galeri foto slider (auto-slide &amp; manual)</li>
+            <li>✓ Timeline perjalanan cinta (Love Story)</li>
+            <li>✓ Tombol simpan ke Google Calendar</li>
+            <li>✓ Notifikasi toast elegan &amp; partikel cahaya</li>
+          </ul>
+          <button type="button" class="btn btn-gold" onclick="filterThemes('luxury')">Pilih Tema Luxury</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog" class="container">
+      <div class="sec-head">
+        <h2>Katalog Tema</h2>
+        <p>Klik <strong>Live Demo</strong> untuk melihat contoh asli, atau <strong>Pesan</strong> untuk langsung mengisi data &amp; bayar.</p>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-filter="all">Semua Tema (7)</button>
+        <button type="button" class="tab-btn" data-filter="basic">Paket Basic (4)</button>
+        <button type="button" class="tab-btn" data-filter="luxury">Paket Luxury (3)</button>
+      </div>
+
+      <div class="tpl-grid" id="tplGrid"></div>
+    </section>
+
+    <section id="testimoni" class="container">
+      <div class="sec-head">
+        <h2>Kata Klien Kami</h2>
+        <p>Beberapa ulasan dari pasangan yang sudah menggunakan undangan digital Noir Invite.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Temanya mewah banget, terutama yang Royal Ivory &amp; Gold. Tamu banyak yang muji karena dibuka dari HP enteng dan musiknya langsung jalan."</p>
+          <div class="testi-author">— Rina &amp; Dimas · Paket Luxury</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Pengerjaannya cepat banget, revisi juga langsung dibantu. Generator link tamunya ngebantu banget buat sebar ke grup WhatsApp."</p>
+          <div class="testi-author">— Alya &amp; Fajar · Paket Basic</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Harga ramah di kantong tapi tampilannya nggak murahan. Fitur RSVP dan amplop digitalnya rapi banget."</p>
+          <div class="testi-author">— Nisa &amp; Bagas · Paket Luxury</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container">
+      <div class="sec-head">
+        <h2>FAQ &amp; Ketentuan</h2>
+        <p>Hal yang sering ditanyakan sebelum pemesanan.</p>
+      </div>
+      <div style="display:grid; gap:14px; max-width:760px; margin:0 auto;">
+        <div class="price-card" style="padding:20px 22px;">
+          <div style="font-weight:700; color:var(--gold-light); margin-bottom:4px;">Berapa lama proses pengerjaan?</div>
+          <p style="font-size:0.86rem; color:var(--muted); margin:0;">Estimasi 1x24 jam setelah data lengkap &amp; pembayaran terkonfirmasi.</p>
+        </div>
+        <div class="price-card" style="padding:20px 22px;">
+          <div style="font-weight:700; color:var(--gold-light); margin-bottom:4px;">Apakah bisa revisi?</div>
+          <p style="font-size:0.86rem; color:var(--muted); margin:0;">Gratis maksimal 2x revisi teks (ejaan nama, jam, lokasi, atau nomor rekening). Tidak termasuk ganti tema setelah undangan jadi.</p>
+        </div>
+        <div class="price-card" style="padding:20px 22px;">
+          <div style="font-weight:700; color:var(--gold-light); margin-bottom:4px;">Bagaimana cara menyebar link dengan nama tamu?</div>
+          <p style="font-size:0.86rem; color:var(--muted); margin:0;">Setelah undangan jadi, kamu bisa langsung pakai <a href="./buat-link-tamu.html" style="color:var(--gold-light); font-weight:700;">Generator Link Tamu</a> gratis dari kami untuk membuat link &amp; teks pengantar WA otomatis.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Ada pertanyaan atau mau request tema custom?</p>
+      <p style="margin-top:6px;">WhatsApp / DANA / GoPay / ShopeePay: <strong style="color:var(--gold-light);">081311313660</strong></p>
+    </div>
+  </footer>
+
+  <!-- MODAL ORDER & PAYMENT -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeModal">&times;</button>
+      <h3 id="mTitle">Pesan Undangan</h3>
+      <div class="modal-meta" id="mMeta">Paket Luxury — Rp 75.000</div>
+
+      <form id="orderForm">
+        <div class="form-grid">
+          <div class="fg">
+            <label for="fGroom">Nama Mempelai Pria</label>
+            <input id="fGroom" type="text" placeholder="Contoh: Ahmad" required />
+          </div>
+          <div class="fg">
+            <label for="fBride">Nama Mempelai Wanita</label>
+            <input id="fBride" type="text" placeholder="Contoh: Siti" required />
+          </div>
+          <div class="fg full">
+            <label for="fGroomParents">Orang Tua Pria</label>
+            <input id="fGroomParents" type="text" placeholder="Putra dari Bpk. ... & Ibu ..." required />
+          </div>
+          <div class="fg full">
+            <label for="fBrideParents">Orang Tua Wanita</label>
+            <input id="fBrideParents" type="text" placeholder="Putri dari Bpk. ... & Ibu ..." required />
+          </div>
+          <div class="fg">
+            <label for="fDate">Tanggal Acara</label>
+            <input id="fDate" type="date" required />
+          </div>
+          <div class="fg">
+            <label for="fTime">Jam Akad &amp; Resepsi</label>
+            <input id="fTime" type="text" placeholder="08.00 - 14.00 WIB" required />
+          </div>
+          <div class="fg full">
+            <label for="fLocation">Alamat / Nama Gedung</label>
+            <textarea id="fLocation" placeholder="Alamat lengkap lokasi acara..." required></textarea>
+          </div>
+          <div class="fg full">
+            <label for="fMaps">Link Google Maps (Opsional)</label>
+            <input id="fMaps" type="url" placeholder="https://maps.google.com/..." />
+          </div>
+          <div class="fg full">
+            <label for="fBank">Amplop Digital (Bank / E-Wallet, No. Rek, Atas Nama)</label>
+            <input id="fBank" type="text" placeholder="Contoh: BCA 123456789 a.n. Ahmad" />
+          </div>
+          <div class="fg">
+            <label for="fSongSelect">Pilihan Lagu Latar</label>
+            <select id="fSongSelect">
+              <option value="About You - The 1975">About You – The 1975 (Favorit)</option>
+              <option value="Awal Dari Selamanya (Noir Invite Demo)">Awal Dari Selamanya (Demo)</option>
+              <option value="Instrumental Piano Klasik">Instrumental Piano Klasik</option>
+              <option value="Akustik Romantis">Akustik Romantis</option>
+              <option value="Sholawat / Islami Lembut">Sholawat / Islami Lembut</option>
+              <option value="custom">Custom (Tulis Judul / Link)</option>
+            </select>
+          </div>
+          <div class="fg full" id="customSongWrap" style="display:none;">
+            <label for="fSongCustom">Judul Lagu / Link YouTube Custom</label>
+            <input id="fSongCustom" type="text" placeholder="Contoh: NIKI - Take a Chance with Me" />
+          </div>
+          <div class="fg">
+            <label for="fPhone">No. WA Pemesan</label>
+            <input id="fPhone" type="tel" placeholder="08xxxxxxxxxx" required />
+          </div>
+          <div class="fg full">
+            <label for="fGiftAddress">Alamat Kirim Kado Fisik (Opsional)</label>
+            <input id="fGiftAddress" type="text" placeholder="Kosongkan jika tidak perlu kirim kado fisik..." />
+          </div>
+          <div class="fg full">
+            <label>Tambahan Layanan / Add-On (Opsional)</label>
+            <div class="addon-list">
+              <label class="addon-item">
+                <span class="addon-left">
+                  <input type="checkbox" class="addon-cb" data-label="Tambah Foto Prewedding" data-price="15000" />
+                  <span>Tambah Foto Prewedding</span>
+                </span>
+                <span class="addon-price">+Rp 15.000</span>
+              </label>
+              <label class="addon-item">
+                <span class="addon-left">
+                  <input type="checkbox" class="addon-cb" data-label="Ekspress Jadi 3 Jam" data-price="25000" />
+                  <span>Ekspress Jadi 3 Jam</span>
+                </span>
+                <span class="addon-price">+Rp 25.000</span>
+              </label>
+              <label class="addon-item">
+                <span class="addon-left">
+                  <input type="checkbox" class="addon-cb" data-label="QRIS / QR Code Amplop" data-price="10000" />
+                  <span>Tampilan QRIS Amplop Digital</span>
+                </span>
+                <span class="addon-price">+Rp 10.000</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-box">
+          <div class="pay-title">Pembayaran (Transfer E-Wallet)</div>
+          <div class="pay-total">
+            <span>Total Tagihan</span>
+            <strong id="mTotal">Rp 75.000</strong>
+          </div>
+          <div class="ewallet-row">
+            <div>
+              <div class="ewallet-label">DANA / GoPay / ShopeePay</div>
+              <div class="ewallet-num">081311313660</div>
+            </div>
+            <button type="button" class="copy-mini" id="copyPay">Salin Nomor</button>
+          </div>
+          <p style="font-size:0.74rem; color:var(--muted); margin-top:10px;">
+            Setelah transfer, klik tombol di bawah untuk mengirim rincian pesanan ke WhatsApp admin beserta bukti transfer.
+          </p>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%;">💬 Konfirmasi &amp; Kirim ke WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast">Tersalin!</div>
+
+  <script>
+    const ADMIN_WA = "6281311313660";
+    const PAY_NUMBER = "081311313660";
+
+    const PRICES = { basic: 50000, luxury: 75000 };
+
+    const TEMPLATES = [
+      { id: "sage", tier: "basic", name: "Sage Green & Botanical", desc: "Nuansa hijau sage & krem hangat yang kalem.", file: "./tema-sage-green.html", bg: "linear-gradient(135deg, #dce4d7 0%, #6e8268 100%)", color: "#2b3528" },
+      { id: "mono", tier: "basic", name: "Minimalis Modern / Monokrom", desc: "Hitam-putih editorial yang clean & rapi.", file: "./tema-minimalis-monokrom.html", bg: "linear-gradient(135deg, #f4f4f4 0%, #2b2b2b 100%)", color: "#111111" },
+      { id: "maroon", tier: "basic", name: "Elegan Adat Maroon & Gold", desc: "Nuansa maroon gelap dengan aksen emas klasik.", file: "./tema-elegan-maroon-gold.html", bg: "linear-gradient(135deg, #6b1d28 0%, #2d080e 100%)", color: "#f6e7c1" },
+      { id: "midnight", tier: "basic", name: "Midnight Starry Night", desc: "Tema malam biru tua dengan partikel bintang emas.", file: "./tema-midnight-starry.html", bg: "linear-gradient(135deg, #1a2d52 0%, #090f1d 100%)", color: "#f3d284" },
+      { id: "royal-ivory", tier: "luxury", name: "Royal Ivory & Champagne Gold", desc: "Curtain reveal, arch monogram, dock & slider mewah.", file: "./luxury-royal-ivory-gold.html", bg: "linear-gradient(135deg, #fffdf9 0%, #e6d3ad 100%)", color: "#5b4114" },
+      { id: "obsidian", tier: "luxury", name: "Midnight Obsidian & Gold", desc: "Hitam obsidian mewah beraksen emas, cocok malam hari.", file: "./luxury-obsidian-gold.html", bg: "linear-gradient(135deg, #1e1e26 0%, #050507 100%)", color: "#e5c158" },
+      { id: "emerald", tier: "luxury", name: "Emerald Velvet & Gold", desc: "Hijau zamrud beludru eksklusif dengan animasi lengkap.", file: "./luxury-emerald-gold.html", bg: "linear-gradient(135deg, #134e3e 0%, #061f18 100%)", color: "#e2bd62" }
+    ];
+
+    const fmtRupiah = (n) => "Rp " + n.toLocaleString("id-ID");
+    const grid = document.getElementById("tplGrid");
+    const modal = document.getElementById("orderModal");
+    let selectedTpl = null;
+
+    function renderGrid(filter = "all") {
+      const list = filter === "all" ? TEMPLATES : TEMPLATES.filter(t => t.tier === filter);
+      grid.innerHTML = list.map(t => `
+        <article class="tpl-card">
+          <div class="tpl-thumb" style="background:${t.bg}; color:${t.color};">
+            <span class="tpl-tier">${t.tier}</span>
+            <div class="tpl-thumb-title">Fulan &amp; Fulani</div>
+          </div>
+          <div class="tpl-body">
+            <div class="tpl-name">${t.name}</div>
+            <div class="tpl-sub">${t.desc}</div>
+            <div class="tpl-price">${fmtRupiah(PRICES[t.tier])}</div>
+            <div class="tpl-actions">
+              <a class="btn btn-outline" href="${t.file}" target="_blank" rel="noopener">Live Demo</a>
+              <button type="button" class="btn btn-gold" onclick="openOrder('${t.id}')">Pesan</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterThemes(tier) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === tier));
+      renderGrid(tier);
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGrid(btn.dataset.filter);
+      });
+    });
+
+    const songSelect = document.getElementById("fSongSelect");
+    const customSongWrap = document.getElementById("customSongWrap");
+    if (songSelect) {
+      songSelect.addEventListener("change", () => {
+        customSongWrap.style.display = songSelect.value === "custom" ? "block" : "none";
+      });
+    }
+
+    function updateOrderTotal() {
+      if (!selectedTpl) return;
+      let total = PRICES[selectedTpl.tier];
+      document.querySelectorAll(".addon-cb:checked").forEach(cb => {
+        total += parseInt(cb.dataset.price || "0", 10);
+      });
+      document.getElementById("mTotal").textContent = fmtRupiah(total);
+      document.getElementById("mMeta").textContent = `Paket ${selectedTpl.tier.toUpperCase()} — ${fmtRupiah(total)}`;
+      return total;
+    }
+
+    document.querySelectorAll(".addon-cb").forEach(cb => cb.addEventListener("change", updateOrderTotal));
+
+    function openOrder(id) {
+      selectedTpl = TEMPLATES.find(t => t.id === id);
+      if (!selectedTpl) return;
+      document.querySelectorAll(".addon-cb").forEach(cb => { cb.checked = false; });
+      const price = fmtRupiah(PRICES[selectedTpl.tier]);
+      document.getElementById("mTitle").textContent = "Pesan: " + selectedTpl.name;
+      document.getElementById("mMeta").textContent = `Paket ${selectedTpl.tier.toUpperCase()} — ${price}`;
+      document.getElementById("mTotal").textContent = price;
+      modal.classList.add("show");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    document.getElementById("copyPay").addEventListener("click", () => {
+      navigator.clipboard.writeText(PAY_NUMBER).then(() => showToast("Nomor pembayaran tersalin!"));
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!selectedTpl) return;
+      const totalNum = updateOrderTotal();
+      const price = fmtRupiah(totalNum);
+      const selectedAddons = Array.from(document.querySelectorAll(".addon-cb:checked")).map(cb => cb.dataset.label);
+      const songVal = songSelect.value === "custom"
+        ? (document.getElementById("fSongCustom").value.trim() || "-")
+        : songSelect.value;
+      const giftAddr = document.getElementById("fGiftAddress").value.trim();
+
+      const msg = [
+        "Halo admin Noir Invite, saya mau pesan Undangan Digital:",
+        "",
+        `*Paket:* ${selectedTpl.tier.toUpperCase()}`,
+        `*Tema:* ${selectedTpl.name}`,
+        `*Add-On:* ${selectedAddons.length ? selectedAddons.join(", ") : "-"}`,
+        `*Total Tagihan:* ${price}`,
+        "",
+        `*Mempelai:* ${document.getElementById("fGroom").value.trim()} & ${document.getElementById("fBride").value.trim()}`,
+        `*Ortu Pria:* ${document.getElementById("fGroomParents").value.trim()}`,
+        `*Ortu Wanita:* ${document.getElementById("fBrideParents").value.trim()}`,
+        `*Tanggal:* ${document.getElementById("fDate").value}`,
+        `*Jam:* ${document.getElementById("fTime").value.trim()}`,
+        `*Lokasi:* ${document.getElementById("fLocation").value.trim()}`,
+        `*Google Maps:* ${document.getElementById("fMaps").value.trim() || "-"}`,
+        `*Amplop Digital:* ${document.getElementById("fBank").value.trim() || "-"}`,
+        `*Kado Fisik:* ${giftAddr || "-"}`,
+        `*Lagu Latar:* ${songVal}`,
+        `*No. WA Pemesan:* ${document.getElementById("fPhone").value.trim()}`,
+        "",
+        `Pembayaran ke *${PAY_NUMBER}* (DANA/GoPay/ShopeePay). Bukti transfer saya lampirkan setelah pesan ini.`
+      ].join("\n");
+
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      showToast("Membuka WhatsApp...");
+    });
+
+    renderGrid("all");
+  </script>
+</body>
+</html>
